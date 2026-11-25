@@ -4,11 +4,17 @@ A Java application that helps users stay consistent with their exercise routines
 
 ## The Problem
 
-Maintaining a consistent exercise routine can be difficult without a clear schedule. People may forget planned workouts, lose track of completed sessions, or struggle to stay motivated over time. I built Workout tracker to provide a simple way to organize workouts, track consistency, and encourage users to maintain an active routine.
+Maintaining a consistent exercise routine can be difficult without a structured plan and a way to monitor progress. People may forget scheduled activities, struggle to maintain consistency, or lose motivation when they cannot easily track their progress. My Workout Tracker aims to address this problem by allowing users to organize their weekly exercise routines, receive daily reminders, and monitor their workout completion.
+### MVP Scope
+The Minimum Viable Product (MVP) will focus on these features:
+* Personalized 7-day workout plan: Allows users to create a seven-day workout plan using their preferred activities.
+* Workout streak tracking: Maintains a streak across consecutive days on which the scheduled activity is completed.
+* Daily reminders: Provides reminders every day, including rest days, so users are aware of their scheduled activity or rest day.
+* Weekly workout statistics: Displays the number of workouts completed per week.
 
 ## How it works 
 
-Workout Tracker allows users to create a personalized 7-day workout schedule and view the workout planned for the current day. Users can mark workouts as completed, track their workout streaks, and view their weekly statistics. The application saves workout schedules and sends reminders to the users daily for the workout that they must complete. 
+Workout Tracker allows users to create a personalized 7-day workout schedule and view the activity planned for each day. Users can mark scheduled activities as completed, maintain a streak across consecutive days of completed activities, and view the number of workouts completed each week. The application also provides daily reminders, including on rest days, to help users stay consistent with their routine.
 
 ![System Flowchart](docs/System-flowchart.png)
 
@@ -51,12 +57,25 @@ The application uses a minimalistic interface that allows users to create plans 
 
 ## Roadmap
 
-Features planned for future development:
-- Track workout duration.
-- Display monthly workout summaries.
-- Edit existing workout schedules.
-- Implement desktop notifications.
-- Display muscle groups targeted by each workout.
+- [ ] Implement personalized 7-day workout plans.
+- [ ] Implement workout streak tracking.
+- [ ] Implement daily reminders, including rest days.
+- [ ] Implement weekly workout statistics.
+- [ ] Test data persistence and error handling.
+- [ ] Implement at least one feature from Future Scope.
+
+## Future scope
+
+### The following features are planned for future development beyond the MVP:
+
+- Track the duration of each workout.
+- Display the targeted muscle groups for every workout.
+- Generate monthly summaries of completed and missed workouts.
+- Allow users to modify existing workout plans.
+- Send notifications to the user's device at a selected time.
+
+## The demo video
+
 
 ## Author
 
