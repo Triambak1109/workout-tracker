@@ -57,10 +57,10 @@ The application uses a minimalistic interface that allows users to create plans 
 
 ## Roadmap
 
-- [ ] Implement personalized 7-day workout plans.
-- [ ] Implement workout streak tracking.
-- [ ] Implement daily reminders, including rest days.
-- [ ] Implement weekly workout statistics.
+- [x] Implement personalized 7-day workout plans.
+- [x] Implement workout streak tracking.
+- [x] Implement daily reminders, including rest days.
+- [x] Implement weekly workout statistics.
 - [ ] Test data persistence and error handling.
 - [ ] Implement at least one feature from Future Scope.
 
