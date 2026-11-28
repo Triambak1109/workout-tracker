@@ -1,7 +1,18 @@
+
 import java.util.Scanner;
 import java.time.LocalDate;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class Main {
+
+    private static final Path PLAN_FILE =
+            Paths.get("data", "workout-plan.csv");
+
+    private static final Path HISTORY_FILE =
+            Paths.get("data", "workout-history.csv");
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         WorkoutPlan plan = new WorkoutPlan();
@@ -10,7 +21,22 @@ public class Main {
 
         System.out.println("Welcome to Workout Tracker!");
 
-        if (!plan.createPlan(scanner)) {
+        try {
+            tracker.loadHistory(HISTORY_FILE);
+
+            if (plan.loadPlan(PLAN_FILE)) {
+                System.out.println("Saved workout plan loaded!");
+            } else {
+                if (!plan.createPlan(scanner)) {
+                    scanner.close();
+                    return;
+                }
+
+                plan.savePlan(PLAN_FILE);
+            }
+        } catch (IOException e) {
+            System.out.println("Unable to load or save workout data.");
+            System.out.println(e.getMessage());
             scanner.close();
             return;
         }
@@ -54,6 +80,15 @@ public class Main {
                     if (completed) {
                         System.out.println(
                                 "Today's activity marked as completed!");
+
+                        try {
+                            tracker.saveHistory(HISTORY_FILE);
+                        } catch (IOException e) {
+                            System.out.println(
+                                    "Unable to save workout history.");
+                            System.out.println(e.getMessage());
+                        }
+
                         tracker.displayProgress();
                     } else {
                         System.out.println(
@@ -67,7 +102,6 @@ public class Main {
 
                 case "6":
                     running = false;
-                    System.out.println("Goodbye!");
                     break;
 
                 default:
@@ -75,8 +109,18 @@ public class Main {
                             "Invalid choice. Please try again.");
             }
         }
+        // Retry saving on exit in case an earlier save failed.
+        try {
+            tracker.saveHistory(HISTORY_FILE);
+            System.out.println("Workout progress saved!");
+        } catch (IOException e) {
+            System.out.println("Unable to save progress before exiting.");
+            System.out.println(e.getMessage());
+        }
 
+        System.out.println("Goodbye!");
         scanner.close();
     }
 }
+
 

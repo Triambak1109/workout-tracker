@@ -61,7 +61,7 @@ The application uses a minimalistic interface that allows users to create plans 
 - [x] Implement workout streak tracking.
 - [x] Implement daily reminders, including rest days.
 - [x] Implement weekly workout statistics.
-- [ ] Test data persistence and error handling.
+- [x] Test data persistence and error handling.
 - [ ] Implement at least one feature from Future Scope.
 
 ## Future scope

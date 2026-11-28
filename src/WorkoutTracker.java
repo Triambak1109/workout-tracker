@@ -1,6 +1,12 @@
 
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.List;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
 
 public class WorkoutTracker {
 
@@ -70,5 +76,65 @@ public class WorkoutTracker {
                 + getStreak(today) + " day(s)");
         System.out.println("Workouts completed this week: "
                 + getWeeklyWorkouts(today));
+    }
+
+    public void saveHistory(Path file) throws IOException {
+        ArrayList<String> lines = new ArrayList<>();
+
+        for (LocalDate date : completedActivities) {
+            boolean isWorkout = completedWorkouts.contains(date);
+            lines.add(date + "," + isWorkout);
+        }
+
+        Files.createDirectories(file.toAbsolutePath().getParent());
+        Files.write(file, lines, StandardCharsets.UTF_8);
+    }
+
+    public void loadHistory(Path file) throws IOException {
+        if (Files.notExists(file)) {
+            return;
+        }
+
+        List<String> lines = Files.readAllLines(
+                file, StandardCharsets.UTF_8);
+
+        ArrayList<LocalDate> loadedActivities = new ArrayList<>();
+        ArrayList<LocalDate> loadedWorkouts = new ArrayList<>();
+
+        for (String line : lines) {
+            String[] parts = line.split(",", -1);
+
+            if (parts.length != 2) {
+                throw new IOException("Invalid workout history entry.");
+            }
+
+            LocalDate date;
+
+            try {
+                date = LocalDate.parse(parts[0]);
+            } catch (DateTimeParseException e) {
+                throw new IOException("Invalid date in workout history.", e);
+            }
+
+            if (!parts[1].equals("true")
+                    && !parts[1].equals("false")) {
+                throw new IOException("Invalid activity type in history.");
+            }
+
+            // Ignore repeated dates to preserve one completion per day.
+            if (!loadedActivities.contains(date)) {
+                loadedActivities.add(date);
+
+                if (Boolean.parseBoolean(parts[1])) {
+                    loadedWorkouts.add(date);
+                }
+            }
+        }
+
+        completedActivities.clear();
+        completedWorkouts.clear();
+
+        completedActivities.addAll(loadedActivities);
+        completedWorkouts.addAll(loadedWorkouts);
     }
 }
