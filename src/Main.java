@@ -18,12 +18,10 @@ public class Main {
         WorkoutPlan plan = new WorkoutPlan();
         WorkoutTracker tracker = new WorkoutTracker();
         boolean running = true;
-
         System.out.println("Welcome to Workout Tracker!");
 
         try {
             tracker.loadHistory(HISTORY_FILE);
-
             if (plan.loadPlan(PLAN_FILE)) {
                 System.out.println("Saved workout plan loaded!");
             } else {
@@ -42,7 +40,6 @@ public class Main {
         }
 
         plan.displayReminder();
-
         while (running) {
             System.out.println("\n--- Main Menu ---");
             System.out.println("1. View weekly workout plan");
@@ -58,7 +55,6 @@ public class Main {
             }
 
             String choice = scanner.nextLine().trim();
-
             switch (choice) {
                 case "1":
                     plan.displayPlan();
@@ -74,13 +70,40 @@ public class Main {
                     break;
 
                 case "4":
+                    LocalDate today = LocalDate.now();
+                    String activity = plan.getTodaysWorkout();
+
+                    // Check before requesting duration to avoid recording the same workout twice.
+                    if (tracker.isCompleted(today)) {
+                        System.out.println(
+                                "Today's activity is already completed.");
+                        break;
+                    }
+
+                    int duration = 0;
+                    if (!activity.equalsIgnoreCase("Rest")) {
+                        System.out.println("Today's workout: " + activity);
+
+                        duration = readDuration(scanner);
+
+                        if (duration == -1) {
+                            System.out.println(
+                                    "Workout completion cancelled.");
+                            break;
+                        }
+                    }
                     boolean completed = tracker.markCompleted(
-                            LocalDate.now(), plan.getTodaysWorkout());
+                            today, activity, duration);
 
                     if (completed) {
                         System.out.println(
                                 "Today's activity marked as completed!");
 
+                        if (duration > 0) {
+                            System.out.println(
+                                    "Workout duration recorded: "
+                                            + duration + " minutes");
+                        }
                         try {
                             tracker.saveHistory(HISTORY_FILE);
                         } catch (IOException e) {
@@ -90,37 +113,56 @@ public class Main {
                         }
 
                         tracker.displayProgress();
-                    } else {
-                        System.out.println(
-                                "Today's activity is already completed.");
                     }
                     break;
-
                 case "5":
                     tracker.displayProgress();
                     break;
-
                 case "6":
                     running = false;
                     break;
-
                 default:
                     System.out.println(
                             "Invalid choice. Please try again.");
             }
         }
+
         // Retry saving on exit in case an earlier save failed.
         try {
             tracker.saveHistory(HISTORY_FILE);
             System.out.println("Workout progress saved!");
         } catch (IOException e) {
-            System.out.println("Unable to save progress before exiting.");
+            System.out.println(
+                    "Unable to save progress before exiting.");
             System.out.println(e.getMessage());
         }
 
         System.out.println("Goodbye!");
         scanner.close();
     }
+
+    private static int readDuration(Scanner scanner) {
+        while (true) {
+            System.out.print(
+                    "Enter workout duration in minutes: ");
+            if (!scanner.hasNextLine()) {
+                return -1;
+            }
+            String input = scanner.nextLine().trim();
+
+            try {
+                int duration = Integer.parseInt(input);
+
+                if (duration > 0) {
+                    return duration;
+                }
+                System.out.println(
+                        "Duration must be greater than zero.");
+
+            } catch (NumberFormatException e) {
+                System.out.println(
+                        "Please enter a valid whole number.");
+            }
+        }
+    }
 }
-
-
