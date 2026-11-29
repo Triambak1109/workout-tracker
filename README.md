@@ -14,46 +14,55 @@ The Minimum Viable Product (MVP) will focus on these features:
 
 ## How it works 
 
-Workout Tracker allows users to create a personalized 7-day workout schedule and view the activity planned for each day. Users can mark scheduled activities as completed, maintain a streak across consecutive days of completed activities, and view the number of workouts completed each week. The application also provides daily reminders, including on rest days, to help users stay consistent with their routine.
+Workout Tracker allows users to create a personalized 7-day workout schedule and view the activity planned for each day. The application provides daily reminders when launched, including reminders for rest days.
+Users can mark scheduled activities as completed, maintain a streak across consecutive days of completed activities, and view the number of workouts completed each week. Users can also manually record their workout duration in minutes and view their total recorded workout duration for the week.
+Workout schedules, completion history and workout durations are stored locally in CSV files, allowing users to retain their progress across application restarts.
 
 ![System Flowchart](docs/System-flowchart.png)
 
 ## Tech Stack
 
-Language: Java
-
-Libraries: Java standard libraries, including LocalDate and ArrayList
-
-External tools: IntelliJ IDEA, Git, and GitHub
-
-Data Storage: Local CSV files using Java File I/O
+- **Language:** Java
+- **Libraries:** LocalDate, ArrayList, HashMap, Scanner and Java NIO
+- **External Tools:** IntelliJ IDEA, Git and GitHub
+- **Data Storage:** Local CSV files using Java File I/O
 
 ## Setup 
 
-Clone the repository:
+### Requirements
+
+- Java JDK 8 or later
+- Git
+
+No external libraries or dependencies will be required. 
+
+### Steps:
+
+All the following commands must be executed in Terminal (macOS/Linux) or Command Prompt/PowerShell (Windows).
+1.Verify that Java and Git are installed using `java -version`, `javac -version` and `git --version` 
+
+2.Clone the repository using:
 
 git clone https://github.com/Triambak1109/workout-tracker.git
 
-Navigate into the project directory:
+3.Navigate into the project director using:
 
-cd workout-tracker
-
-Open the project in IntelliJ IDEA.
-
-Make sure a compatible Java JDK is installed.
-
-Run Main.java to start the application.
+cd workout-tracker.
 
 ## Usage
 
-To start Workout Tracker, navigate to the project directory and run:
+After finishing all steps under setup you can now run the application:
 
-javac src/Main.java
+1. Compile all the java source files using:
+javac src/*.java
 
+(If this does not work on windows use: javac src/Main.java src/WorkoutPlan.java src/WorkoutTracker.java)
+
+2. Run the application:
 java -cp src Main
 
 Once launched, the user will be able to track workouts and get reminders to stay consistent.
-The application uses a minimalistic interface that allows users to create plans and follow them easier.
+The application uses a minimalistic interface that will  allow users to create plans and follow them easier.
 
 ## Roadmap
 
@@ -62,19 +71,19 @@ The application uses a minimalistic interface that allows users to create plans 
 - [x] Implement daily reminders, including rest days.
 - [x] Implement weekly workout statistics.
 - [x] Test data persistence and error handling.
-- [x] Implement at least one feature from Future Scope (chosen to implement a workout duration tracker).
+- [x] Implement workout duration tracker (a schedule feature).`
 
 ## Future scope
 
 ### The following features are planned for future development beyond the MVP:
 
 - [x] Track the duration of each workout.
-- Display the targeted muscle groups for every workout.
-- Generate monthly summaries of completed and missed workouts.
-- Allow users to modify existing workout plans.
-- Send notifications to the user's device at a selected time.
+- [ ]Display the targeted muscle groups for every workout.
+- [ ]Generate monthly summaries of completed and missed workouts.
+- [ ]Allow users to modify existing workout plans.
+- [ ]Send notifications to the user's device at a selected time.
 
-## The demo video
+## Demo
 
 
 ## Author
