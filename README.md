@@ -62,13 +62,13 @@ The application uses a minimalistic interface that allows users to create plans 
 - [x] Implement daily reminders, including rest days.
 - [x] Implement weekly workout statistics.
 - [x] Test data persistence and error handling.
-- [ ] Implement at least one feature from Future Scope.
+- [x] Implement at least one feature from Future Scope (chosen to implement a workout duration tracker).
 
 ## Future scope
 
 ### The following features are planned for future development beyond the MVP:
 
-- Track the duration of each workout.
+- [x] Track the duration of each workout.
 - Display the targeted muscle groups for every workout.
 - Generate monthly summaries of completed and missed workouts.
 - Allow users to modify existing workout plans.
