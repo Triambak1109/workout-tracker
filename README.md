@@ -39,6 +39,7 @@ No external libraries or dependencies will be required.
 ### Steps:
 
 All the following commands must be executed in Terminal (macOS/Linux) or Command Prompt/PowerShell (Windows).
+
 1.Verify that Java and Git are installed using `java -version`, `javac -version` and `git --version` 
 
 2.Clone the repository using:
@@ -47,22 +48,45 @@ git clone https://github.com/Triambak1109/workout-tracker.git
 
 3.Navigate into the project director using:
 
-cd workout-tracker.
+cd workout-tracker
 
 ## Usage
 
 After finishing all steps under setup you can now run the application:
 
 1. Compile all the java source files using:
+
 javac src/*.java
 
 (If this does not work on windows use: javac src/Main.java src/WorkoutPlan.java src/WorkoutTracker.java)
 
 2. Run the application:
+
 java -cp src Main
 
 Once launched, the user will be able to track workouts and get reminders to stay consistent.
 The application uses a minimalistic interface that will  allow users to create plans and follow them easier.
+
+### Example Input and Output
+
+#### 1. Creating a Personalized Workout Plan
+
+The user enters their preferred activity for each day of the week, including scheduled rest days.
+
+![Workout Plan Creation](docs/plan-creation.png)
+
+#### 2. Completing a Workout and Recording Duration
+
+The application displays the daily reminder. The user selects option 4 to complete their scheduled workout and enters a duration of 72 minutes.
+
+![Workout Completion](docs/workout-completion.png)
+
+#### 3. Viewing Workout Progress
+
+The user selects option 5 to display their current activity streak, number of workouts completed during the week, and total recorded workout duration.
+
+![Workout Progress](docs/workout-progress.png)
+
 
 ## Roadmap
 
