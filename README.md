@@ -102,13 +102,14 @@ The user selects option 5 to display their current activity streak, number of wo
 ### The following features are planned for future development beyond the MVP:
 
 - [x] Track the duration of each workout.
-- [ ]Display the targeted muscle groups for every workout.
-- [ ]Generate monthly summaries of completed and missed workouts.
-- [ ]Allow users to modify existing workout plans.
-- [ ]Send notifications to the user's device at a selected time.
+- [ ] Display the targeted muscle groups for every workout.
+- [ ] Generate monthly summaries of completed and missed workouts.
+- [ ] Allow users to modify existing workout plans.
+- [ ] Send notifications to the user's device at a selected time.
 
 ## Demo
 
+[Watch the Workout Tracker video walkthrough](https://youtu.be/q2TQ7ppv_Dk)
 
 ## Author
 
